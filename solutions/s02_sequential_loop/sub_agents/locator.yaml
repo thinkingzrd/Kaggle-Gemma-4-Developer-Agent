@@ -1,0 +1,17 @@
+agent_class: LlmAgent
+name: fault_locator
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Read-only fault localization agent that pinpoints target files, symbols, and targeted test files.
+output_key: localization_report
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+
+instruction: !include ../prompts/locator.md
+generate_content_config: !include ../configs/sampling.yaml
+
+tools:
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+  - read_file
+  - run_command

@@ -1,0 +1,6 @@
+agent_class: SequentialAgent
+name: swe_sequential_pipeline
+description: Two-stage SWE pipeline that first localizes the root cause and target tests, then iteratively edits and verifies in a bounded loop.
+sub_agents:
+  - config_path: sub_agents/locator.yaml
+  - config_path: sub_agents/fixer_loop.yaml

@@ -1,0 +1,6 @@
+agent_class: SequentialAgent
+name: swe_sequential_pipeline_v3
+description: Two-stage SWE pipeline with repository playbooks, multi-file fault localization, and bounded edit-test-verify loop.
+sub_agents:
+  - config_path: sub_agents/locator.yaml
+  - config_path: sub_agents/fixer_loop.yaml

@@ -1,0 +1,20 @@
+agent_class: LlmAgent
+name: patch_fixer
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Implements minimal source code fixes based on the localization report, verifies with targeted pytest, and submits the patch.
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+
+instruction: !include ../prompts/fixer.md
+generate_content_config: !include ../configs/sampling.yaml
+
+skills:
+  - skills/repo_playbook
+
+tools:
+  - read_file
+  - edit_file
+  - write_file
+  - run_command
+  - get_status
+  - submit_patch

@@ -1,0 +1,34 @@
+# Kaggle raw competition data & external datasets (NEVER commit per Data Security rules)
+data/
+
+# Generated submission archives, local trajectory caches & model weights
+submissions/
+cache/
+solutions/*.npz
+solutions/*.parquet
+solutions/*.pt
+solutions/*.bin
+solutions/*.safetensors
+solutions/*.gguf
+solutions/**/*.lock
+solutions/**/*.tmp.*
+
+# Build / Binary outputs
+build/
+*.exe
+*.o
+*.obj
+*.pdb
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,11 @@
+name: code_analyzer_agent
+description: Read-only repository and code-graph investigator. Delegate initial file/symbol search and targeted test discovery here to keep the main context clean.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include ../prompts/analyzer.md
+tools:
+  - read_file
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+  - run_command
+generate_content_config: !include ../configs/sampling.yaml

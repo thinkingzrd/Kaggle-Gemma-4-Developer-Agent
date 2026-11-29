@@ -1,0 +1,21 @@
+agent_class: LlmAgent
+name: code_analyzer
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Read-only repository and code-graph investigator. Call this tool to locate relevant files, inspect call/dependency neighbors, and summarize exact symbol locations and line ranges without polluting the root context.
+
+instruction: !include ../prompts/analyzer.md
+
+generate_content_config:
+  temperature: 0.1
+  top_p: 0.95
+  max_output_tokens: 8192
+  thinking_config:
+    include_thoughts: true
+    thinking_budget: 2048
+
+tools:
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+  - read_file
+  - run_command

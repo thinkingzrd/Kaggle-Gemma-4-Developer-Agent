@@ -1,0 +1,6 @@
+agent_class: LoopAgent
+name: fixer_verification_loop
+description: Iterative edit-test-refine loop that applies minimal multi-file fixes, runs targeted pytest, and submits when verified.
+max_iterations: 4
+sub_agents:
+  - config_path: fixer.yaml
