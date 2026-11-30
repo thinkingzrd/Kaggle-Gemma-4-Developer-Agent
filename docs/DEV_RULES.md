@@ -89,8 +89,8 @@ Gemma-4-Developer-Agent/
 - [x] Stage 0：实现 `src/core/`（`constants.py`, `io.py`, `verifier.py`）、`src/analysis/eda.py` 与 `tests/test_core.py` 全量单元测试
 - [x] Stage 0：接受 Kaggle 竞赛规则，拉取完整 20.4 GB 官方数据集与 `HARNESS_README.md`、`tasks.jsonl`（129 题）至 D 盘
 - [x] Stage 1：完成 `eda.py` 数据摸底（FastAPI 67 / Rich 48 / Requests 13 / HTTPX 1），跑通单根 `LlmAgent` 提交链路（`s04`: `0.13`, `s05`: `0.15`）
-- [x] Stage 2：构建并提交 `s06_scout_flex`（`repo-scout` Python AST 秒级定位脚本 + `flexonafft` 预算节奏 + `edit_file` 恢复，排队评测中 `ref=59080056`）
-- [ ] Stage 3：根据 `s06` 出分情况开展最终冲刺（微调或 LoRA 适配器）
+- [x] Stage 2：构建并提交 `s06_scout_flex`（`repo-scout` Python AST 秒级定位脚本 + `flexonafft` 预算节奏，实测触发 Kaggle 总时限 `Timeout` `ref=59080056`）
+- [ ] Stage 3：回归纯轻量无 Skill 单根架构（控制 `6 min / 28~32 calls / think=2048~3072` 防超时）做最终冲刺
 
 ### 实验得分里程碑记录
 
@@ -100,5 +100,5 @@ Gemma-4-Developer-Agent/
 | 2026-11-23 | `58770166` | `s02_sequential_loop` (`SequentialAgent` + `LoopAgent`, `60 calls / 15m`) | `31b-qat` | Timeout | 超出 Kaggle 总运行时限 |
 | 2026-11-25 | `58860964` | `s03_repo_skills` (`SequentialAgent` + `skills` + `{localization_report}`) | `31b-qat` | `0.00` | `SequentialAgent` / `output_key` / `skills` 路径兼容性导致空补丁 |
 | 2026-11-26 | `58916797` | `s04_direct_agent` (单根 `LlmAgent` + `agent_tool`, `28 calls / 6m`) | `31b-qat` | **`0.13`** | 首次完整跑通出分 |
-| 2026-11-27 | `58991829` | `s05_public_022` (纯单 `LlmAgent` + `git grep` + 12 步必改, `40 calls / 8m`) | `31b-qat` | **`0.15`** | 1:1 复现公开 `0.22` Notebook（单次随机方差区间） |
-| 2026-11-29 | `59080056` | `s06_scout_flex` (`repo-scout` AST 脚本 + `flexonafft` 节奏, `35 calls / 8m`) | `31b-qat` | `PENDING` | 结合高赞公开方案的优化版，排队评测中 |
+| 2026-11-27 | `58991829` | `s05_public_022` (纯单 `LlmAgent` + `git grep` + 12 步必改, `40 calls / 8m`) | `31b-qat` | **`0.15`** | 1:1 复现公开 `0.22` Notebook（当前最高有效分） |
+| 2026-11-29 | `59080056` | `s06_scout_flex` (`repo-scout` AST 脚本 + `flexonafft` 节奏, `35 calls / 8m`) | `31b-qat` | Timeout | `ast.parse` 全库扫描 + `8m` 预算导致超出 Kaggle 总时限 |
