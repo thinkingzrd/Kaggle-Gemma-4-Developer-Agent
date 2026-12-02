@@ -54,6 +54,10 @@ Gemma-4-Developer-Agent/
    - 严禁在配置、自定义工具或提示词中依赖任何需要外网访问的 API 或在线下载链接；所有权重与依赖必须自包含在 `submission.zip` 或官方预置环境中。
 5. **数据安全红线**：
    - `data/`、`submissions/`、`cache/` 及大体积权重文件（`*.safetensors`, `*.pt`, `*.bin`, `*.gguf`）已加入 `.gitignore`，严禁提交到 Git。
+6. **上传前清理铁律**：
+   - 每次向 GitHub 提交/推送（`git push`）前，**必须先检查并删除本地本题可删去的多余代码、废弃脚本与临时缓存/历史产物**（如一次性调试脚本、无效实验残留、`cache/` 中过期缓存及历史多余 `submissions/` 压缩包等），保持工作区与仓库整洁。
+7. **上传完整与可复现铁律**：
+   - 每次向 GitHub 提交/推送时，**必须确保仓库内已追踪的代码、Agent 配置（`agent.yaml`/提示词/工具）、文档及评测/打包入口完整且自洽**：拉取仓库并按规则放置 `data/`（及指定基座/适配器）后，必须能够完整复现当前最优 `submission.zip` 与本地基准表现。
 
 ---
 
@@ -89,8 +93,8 @@ Gemma-4-Developer-Agent/
 - [x] Stage 0：实现 `src/core/`（`constants.py`, `io.py`, `verifier.py`）、`src/analysis/eda.py` 与 `tests/test_core.py` 全量单元测试
 - [x] Stage 0：接受 Kaggle 竞赛规则，拉取完整 20.4 GB 官方数据集与 `HARNESS_README.md`、`tasks.jsonl`（129 题）至 D 盘
 - [x] Stage 1：完成 `eda.py` 数据摸底（FastAPI 67 / Rich 48 / Requests 13 / HTTPX 1），跑通单根 `LlmAgent` 提交链路（`s04`: `0.13`, `s05`: `0.15`）
-- [x] Stage 2：构建并提交 `s06_scout_flex`（`repo-scout` Python AST 秒级定位脚本 + `flexonafft` 预算节奏，实测触发 Kaggle 总时限 `Timeout` `ref=59080056`）
-- [ ] Stage 3：回归纯轻量无 Skill 单根架构（控制 `6 min / 28~32 calls / think=2048~3072` 防超时）做最终冲刺
+- [x] Stage 2：构建并提交 `s07_light_flex`（纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示，安全出分 **`0.15`** `ref=59161845`）
+- [ ] Stage 3：最终冲刺与选定终榜提交（`s05` `0.15` + `s07` `0.15` 已保底，视需要补最后一发 `s08`）
 
 ### 实验得分里程碑记录
 
@@ -100,6 +104,6 @@ Gemma-4-Developer-Agent/
 | 2026-11-23 | `58770166` | `s02_sequential_loop` (`SequentialAgent` + `LoopAgent`, `60 calls / 15m`) | `31b-qat` | Timeout | 超出 Kaggle 总运行时限 |
 | 2026-11-25 | `58860964` | `s03_repo_skills` (`SequentialAgent` + `skills` + `{localization_report}`) | `31b-qat` | `0.00` | `SequentialAgent` / `output_key` / `skills` 路径兼容性导致空补丁 |
 | 2026-11-26 | `58916797` | `s04_direct_agent` (单根 `LlmAgent` + `agent_tool`, `28 calls / 6m`) | `31b-qat` | **`0.13`** | 首次完整跑通出分 |
-| 2026-11-27 | `58991829` | `s05_public_022` (纯单 `LlmAgent` + `git grep` + 12 步必改, `40 calls / 8m`) | `31b-qat` | **`0.15`** | 1:1 复现公开 `0.22` Notebook（当前最高有效分） |
+| 2026-11-27 | `58991829` | `s05_public_022` (纯单 `LlmAgent` + `git grep` + 12 步必改, `40 calls / 8m`) | `31b-qat` | **`0.15`** | 1:1 复现公开 `0.22` Notebook（稳过超时） |
 | 2026-11-29 | `59080056` | `s06_scout_flex` (`repo-scout` AST 脚本 + `flexonafft` 节奏, `35 calls / 8m`) | `31b-qat` | Timeout | `ast.parse` 全库扫描 + `8m` 预算导致超出 Kaggle 总时限 |
-| 2026-11-30 | `59161845` | `s07_light_flex` (纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示, `30 calls / 6m`) | `31b-qat` | `PENDING` | 无 AST 扫描开销、安全防超时预算（`think=3072`），排队评测中 |
+| 2026-11-30 | `59161845` | `s07_light_flex` (纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示, `30 calls / 6m`) | `31b-qat` | **`0.15`** | 零超时稳定出分，与 `s05` 并列当前最高有效分 |
