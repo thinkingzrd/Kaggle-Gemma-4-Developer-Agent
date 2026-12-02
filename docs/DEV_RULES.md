@@ -107,3 +107,4 @@ Gemma-4-Developer-Agent/
 | 2026-11-27 | `58991829` | `s05_public_022` (纯单 `LlmAgent` + `git grep` + 12 步必改, `40 calls / 8m`) | `31b-qat` | **`0.15`** | 1:1 复现公开 `0.22` Notebook（稳过超时） |
 | 2026-11-29 | `59080056` | `s06_scout_flex` (`repo-scout` AST 脚本 + `flexonafft` 节奏, `35 calls / 8m`) | `31b-qat` | Timeout | `ast.parse` 全库扫描 + `8m` 预算导致超出 Kaggle 总时限 |
 | 2026-11-30 | `59161845` | `s07_light_flex` (纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示, `30 calls / 6m`) | `31b-qat` | **`0.15`** | 零超时稳定出分，与 `s05` 并列当前最高有效分 |
+| 2026-12-02 | `59234806` | `s08_final_sprint` (纯轻量单根 `LlmAgent` + `flexonafft`, `temp=0.1, 34 calls / 7m`) | `31b-qat` | `PENDING` | 最后冲刺提交，排队评测中 |
