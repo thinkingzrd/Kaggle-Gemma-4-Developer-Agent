@@ -17,6 +17,8 @@ Kaggle 竞赛 **[Google - The Gemma 4 Developer Agent](https://www.kaggle.com/co
 | `s03_repo_skills` | `SequentialAgent` + `skills/` + `{localization_report}` | `0.00` | `0.00` | 多阶段状态传递与路径兼容性问题 |
 | `s02_sequential_loop` / `s06_scout_flex` | 多智能体串联 / 全库 AST 定位脚本 | Timeout | - | 触发 9 小时全局超时上限 |
 
+![Gemma 4 Developer Agent Private 终榜 Top 10 截图](docs/assets/private_lb_top10.png)
+
 ## 系统架构与单题执行流程
 
 ### 1. 整体工程与双容器沙盒评测架构
