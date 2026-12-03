@@ -108,3 +108,13 @@ Gemma-4-Developer-Agent/
 | 2026-11-29 | `59080056` | `s06_scout_flex` (`repo-scout` AST 脚本 + `flexonafft` 节奏, `35 calls / 8m`) | `31b-qat` | Timeout | - | `ast.parse` 全库扫描 + `8m` 预算导致超出 Kaggle 总时限 |
 | 2026-11-30 | `59161845` | `s07_light_flex` (纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示, `30 calls / 6m`) | `31b-qat` | **`0.15`** | **`0.12`** | 零超时稳定出分 |
 | 2026-12-02 | `59234806` | `s08_final_sprint` (纯轻量单根 `LlmAgent` + `flexonafft`, `temp=0.1, 34 calls / 7m`) | `31b-qat` | `PENDING` | - | 截稿时尚在队列中，未计入终榜 |
+
+---
+
+## 5. 参考公开 Notebook 与开源资料索引
+
+- [LB 0.22 | 3 tweaks, 40 tool calls, no training (`bliverrigpdoge`)](https://www.kaggle.com/code/bliverrigpdoge/lb-0-22-3-tweaks-40-tool-calls-no-training)：纯单根 `LlmAgent`、`git grep` 替代图工具、12 步必改硬约束（`s05` 1:1 复现参考）。
+- [Gemma 4 | Budget - Aware Coding Agent v2 (`flexonafft`)](https://www.kaggle.com/code/flexonafft/gemma-4-budget-aware-coding-agent-v2)：`sed -n` 批处理读片段、`edit_file` 失败后改用 `python3` heredoc 断言替换（`s07`/`s08` 借鉴）。
+- [Black Cat SWE Agent | Pack Instinct (`lucifer19`)](https://www.kaggle.com/code/lucifer19/black-cat-swe-agent-pack-instinct)：`skills/repo-scout` Python AST 定位脚本思路（`s06` 参考）。
+- [Version 1 added Adaptor (`ayush04barai`)](https://www.kaggle.com/code/ayush04barai/version-1-added-adaptor)：LoRA 挂载与单次评分 `0.12 ~ 0.22` 随机方差分析参考。
+- [taruki11/gemma4-developer-agent (GitHub)](https://github.com/taruki11/gemma4-developer-agent)：窄域合成 SFT 避坑结论与 `edit_file` 匹配恢复实验。
