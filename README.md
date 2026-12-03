@@ -7,7 +7,7 @@ Kaggle 竞赛 **[Google - The Gemma 4 Developer Agent](https://www.kaggle.com/co
 
 ## 最终成绩与演进概览
 
-> 评测约束：`gemma-4-31b-it-qat-w4a16-ct` · `4 × NVIDIA L4 (96 GB VRAM)` · `32,768 tokens` · 离线双容器沙盒（同期全场 Top 10 最高为 `0.24`）。
+> 评测约束：`gemma-4-31b-it-qat-w4a16-ct` · `4 × NVIDIA L4 (96 GB VRAM)` · `32,768 tokens` · 离线双容器沙盒（终榜 Private LB 第 1 名 `0.34`，第 2–4 名 `0.22`，第 5–20+ 名 `0.20`，`0.15` 距 `0.18–0.20` 奖牌区仅差 1–2 题）。
 
 | 版本 | 架构与核心策略 | Public Score | Private Score | 备注 |
 | --- | --- | --- | --- | --- |
