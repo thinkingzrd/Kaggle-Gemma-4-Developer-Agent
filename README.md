@@ -19,6 +19,8 @@ Kaggle 竞赛 **[Google - The Gemma 4 Developer Agent](https://www.kaggle.com/co
 
 ![Gemma 4 Developer Agent Private 终榜 Top 10 截图](docs/assets/private_lb_top10.png)
 
+> 注：终榜第 1 名以 `0.34` 断层领先，第 2–5 名在 Private 榜普遍出现 `▲ 2,779` 至 `▲ 4,745` 名的剧烈跃升（如第 2 名上升 `2,779`、第 3 名上升 `4,378`），体现出小样本代码评测的高随机方差特征。
+
 ## 系统架构与单题执行流程
 
 ### 1. 整体工程与双容器沙盒评测架构
