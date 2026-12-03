@@ -94,17 +94,17 @@ Gemma-4-Developer-Agent/
 - [x] Stage 0：接受 Kaggle 竞赛规则，拉取完整 20.4 GB 官方数据集与 `HARNESS_README.md`、`tasks.jsonl`（129 题）至 D 盘
 - [x] Stage 1：完成 `eda.py` 数据摸底（FastAPI 67 / Rich 48 / Requests 13 / HTTPX 1），跑通单根 `LlmAgent` 提交链路（`s04`: `0.13`, `s05`: `0.15`）
 - [x] Stage 2：构建并提交 `s07_light_flex`（纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示，安全出分 **`0.15`** `ref=59161845`）
-- [ ] Stage 3：最终冲刺与选定终榜提交（`s05` `0.15` + `s07` `0.15` 已保底，视需要补最后一发 `s08`）
+- [x] Stage 3：完成最终提交与终榜结算（最佳成绩：`s05_public_022` Public **`0.15`** / Private **`0.15`**，`s07_light_flex` Public **`0.15`** / Private **`0.12`**）
 
 ### 实验得分里程碑记录
 
-| 日期 | 提交编号 (`ref`) | 版本 / 配置说明 | 基座模型 | Kaggle Public Score | 备注 |
-| --- | --- | --- | --- | --- | --- |
-| 2026-11-23 | `init` | 工程脚手架与权威校验器搭建 | - | - | 7/7 单元测试通过 |
-| 2026-11-23 | `58770166` | `s02_sequential_loop` (`SequentialAgent` + `LoopAgent`, `60 calls / 15m`) | `31b-qat` | Timeout | 超出 Kaggle 总运行时限 |
-| 2026-11-25 | `58860964` | `s03_repo_skills` (`SequentialAgent` + `skills` + `{localization_report}`) | `31b-qat` | `0.00` | `SequentialAgent` / `output_key` / `skills` 路径兼容性导致空补丁 |
-| 2026-11-26 | `58916797` | `s04_direct_agent` (单根 `LlmAgent` + `agent_tool`, `28 calls / 6m`) | `31b-qat` | **`0.13`** | 首次完整跑通出分 |
-| 2026-11-27 | `58991829` | `s05_public_022` (纯单 `LlmAgent` + `git grep` + 12 步必改, `40 calls / 8m`) | `31b-qat` | **`0.15`** | 1:1 复现公开 `0.22` Notebook（稳过超时） |
-| 2026-11-29 | `59080056` | `s06_scout_flex` (`repo-scout` AST 脚本 + `flexonafft` 节奏, `35 calls / 8m`) | `31b-qat` | Timeout | `ast.parse` 全库扫描 + `8m` 预算导致超出 Kaggle 总时限 |
-| 2026-11-30 | `59161845` | `s07_light_flex` (纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示, `30 calls / 6m`) | `31b-qat` | **`0.15`** | 零超时稳定出分，与 `s05` 并列当前最高有效分 |
-| 2026-12-02 | `59234806` | `s08_final_sprint` (纯轻量单根 `LlmAgent` + `flexonafft`, `temp=0.1, 34 calls / 7m`) | `31b-qat` | `PENDING` | 最后冲刺提交，排队评测中 |
+| 日期 | 提交编号 (`ref`) | 版本 / 配置说明 | 基座模型 | Public Score | Private Score | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-23 | `init` | 工程脚手架与权威校验器搭建 | - | - | - | 7/7 单元测试通过 |
+| 2026-11-23 | `58770166` | `s02_sequential_loop` (`SequentialAgent` + `LoopAgent`, `60 calls / 15m`) | `31b-qat` | Timeout | - | 超出 Kaggle 总运行时限 |
+| 2026-11-25 | `58860964` | `s03_repo_skills` (`SequentialAgent` + `skills` + `{localization_report}`) | `31b-qat` | `0.00` | `0.00` | `SequentialAgent` / `output_key` / `skills` 路径兼容性导致空补丁 |
+| 2026-11-26 | `58916797` | `s04_direct_agent` (单根 `LlmAgent` + `agent_tool`, `28 calls / 6m`) | `31b-qat` | **`0.13`** | **`0.10`** | 首次完整跑通出分 |
+| 2026-11-27 | `58991829` | `s05_public_022` (纯单 `LlmAgent` + `git grep` + 12 步必改, `40 calls / 8m`) | `31b-qat` | **`0.15`** | **`0.15`** | 最终最佳有效成绩（Public/Private 稳定 `0.15`） |
+| 2026-11-29 | `59080056` | `s06_scout_flex` (`repo-scout` AST 脚本 + `flexonafft` 节奏, `35 calls / 8m`) | `31b-qat` | Timeout | - | `ast.parse` 全库扫描 + `8m` 预算导致超出 Kaggle 总时限 |
+| 2026-11-30 | `59161845` | `s07_light_flex` (纯轻量单根 `LlmAgent` + `flexonafft` + 4 仓库提示, `30 calls / 6m`) | `31b-qat` | **`0.15`** | **`0.12`** | 零超时稳定出分 |
+| 2026-12-02 | `59234806` | `s08_final_sprint` (纯轻量单根 `LlmAgent` + `flexonafft`, `temp=0.1, 34 calls / 7m`) | `31b-qat` | `PENDING` | - | 截稿时尚在队列中，未计入终榜 |
