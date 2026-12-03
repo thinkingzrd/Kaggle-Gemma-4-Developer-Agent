@@ -9,8 +9,12 @@ Kaggle 竞赛 **[Google - The Gemma 4 Developer Agent](https://www.kaggle.com/co
 
 ## 快速开始
 
-1. **接受规则并下载竞赛数据**（首次运行前请先打开 [Kaggle Rules 页面](https://www.kaggle.com/competitions/gemma-4-developer-agent/rules) 点击 *I Understand and Accept*，注意规则接受截止时间为 **2026-11-25**）：
-   将官方数据（如 `tasks.jsonl` 等）放入 `data/` 目录（已加入 `.gitignore`，严禁提交到 Git）。
+1. **下载竞赛数据（约 20.4 GB，比赛结束后仍可通过已参赛 Kaggle 账号随时下载）**：
+   - 数据来源：[Kaggle Data 页面](https://www.kaggle.com/competitions/gemma-4-developer-agent/data)（需先在 [Rules 页面](https://www.kaggle.com/competitions/gemma-4-developer-agent/rules) 接受过规则并配置 `~/.kaggle/kaggle.json`）。
+   - 一键拉取到本工程目录（自动缓存在 `cache/kagglehub` 并同步至 `data/`，不占用 C 盘，已加入 `.gitignore` 严禁提交到 Git）：
+     ```powershell
+     python -c "from src.core.io import download_competition_data; download_competition_data()"
+     ```
 
 2. **运行全量单元测试**（基座模型约束、`agent.yaml` 与 `submission.zip` 打包/校验器端到端测试）：
    ```powershell
