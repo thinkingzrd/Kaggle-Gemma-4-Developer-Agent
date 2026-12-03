@@ -17,6 +17,14 @@ Kaggle 竞赛 **[Google - The Gemma 4 Developer Agent](https://www.kaggle.com/co
 | `s03_repo_skills` | `SequentialAgent` + `skills/` + `{localization_report}` | `0.00` | `0.00` | 多阶段状态传递与路径兼容性问题 |
 | `s02_sequential_loop` / `s06_scout_flex` | 多智能体串联 / 全库 AST 定位脚本 | Timeout | - | 触发 9 小时全局超时上限 |
 
+## 系统架构与单题执行流程
+
+### 1. 整体工程与双容器沙盒评测架构
+![Gemma 4 Developer Agent 系统架构图](.archify/architecture-gemma4-agent-flow-20261203-124420/gemma4-agent-flow.svg)
+
+### 2. 单题内部 1–40 步决策与容错恢复流程
+![Gemma 4 Agent 单题内部执行流程图](.archify/workflow-gemma4-agent-detail-20261203-125530/gemma4-agent-detail-workflow.svg)
+
 ## 核心工程亮点
 
 - **数据驱动的仓库先验**：对官方 `tasks.jsonl`（129 题）进行补丁定量分析（FastAPI 51.9%、Rich 37.2%、Requests 10.1%，约 30% 为跨文件联动修改），针对性优化多文件检查与 FastAPI `docs_src/` 修改规范。
